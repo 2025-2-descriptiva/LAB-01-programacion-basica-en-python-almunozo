@@ -13,5 +13,20 @@ def pregunta_02():
 
     Rta/
     [('A', 8), ('B', 7), ('C', 5), ('D', 6), ('E', 14)]
-
     """
+    ruta = "files/input/data.csv"
+    conteos = {}
+
+    with open(ruta, "r") as f:
+        for line in f:
+            columnas = line.strip().split("\t")
+            letra = columnas[0]
+            conteos[letra] = conteos.get(letra, 0) + 1
+
+    # Convertir a lista de tuplas (letra, cantidad) y ordenar alfabéticamente
+    resultado = sorted(conteos.items())
+    return resultado
+
+
+if __name__ == "__main__":
+    print(pregunta_02())

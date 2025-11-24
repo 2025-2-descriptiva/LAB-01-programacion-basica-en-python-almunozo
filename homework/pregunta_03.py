@@ -13,5 +13,22 @@ def pregunta_03():
 
     Rta/
     [('A', 53), ('B', 36), ('C', 27), ('D', 31), ('E', 67)]
-
     """
+    ruta = "files/input/data.csv"
+    acumulados = {}
+
+    with open(ruta, "r") as f:
+        for line in f:
+            columnas = line.strip().split("\t")
+            letra = columnas[0]
+            valor = int(columnas[1])
+            # Sumamos la columna 2 agrupando por la letra de la columna 1
+            acumulados[letra] = acumulados.get(letra, 0) + valor
+
+    # Lista de tuplas (letra, suma) ordenada alfabéticamente por la letra
+    resultado = sorted(acumulados.items())
+    return resultado
+
+
+if __name__ == "__main__":
+    print(pregunta_03())

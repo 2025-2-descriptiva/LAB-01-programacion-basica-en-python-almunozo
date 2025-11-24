@@ -7,10 +7,16 @@ utilizar pandas, numpy o scipy.
 
 
 def pregunta_01():
-    """
-    Retorne la suma de la segunda columna.
+ ruta = "files/input/data.csv"
 
-    Rta/
-    214
+ with open(ruta, "r") as f:
+        suma=0
+        for line in f: 
+            columna = line.strip().split("\t") 
+            suma += int(columna[1]) 
 
-    """
+        return suma 
+       
+   
+if __name__ == "__main__":
+    print(pregunta_01())
